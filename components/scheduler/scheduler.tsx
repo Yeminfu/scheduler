@@ -1,7 +1,15 @@
+"use client";
+
+import { useState } from "react";
+
 const hours = Array.from({ length: 24 });
 const month = Array.from({ length: 31 });
 
 export default function Scheduler() {
+  const [expanded, setExpanded] = useState<string | null>(null);
+
+  const toggle = (id: string) => setExpanded((prev) => (prev === id ? null : id));
+
   return (
     <>
       <div>panel</div>
@@ -32,26 +40,37 @@ export default function Scheduler() {
                 день {m_i + 1}
               </div>
               <div className="flex flex-col h-[calc(100%-24px)]">
-                {hours.map((_, h) => (
-                  <div
-                    key={h}
-                    className="relative flex-1 min-h-0 border-b border-gray-900"
-                  >
-                    <p
-                      lang="ru"
-                      className="break-words line-clamp-2 overflow-hidden hyphens-auto hover:absolute hover:top-0 hover:left-0 hover:z-50 hover:line-clamp-none hover:overflow-visible hover:bg-white hover:max-w-[300px] hover:p-4 hover:shadow-lg"
+                {hours.map((_, h) => {
+                  const id = `${m_i}-${h}`;
+                  const isOpen = expanded === id;
+                  return (
+                    <div
+                      key={h}
+                      className="relative flex-1 min-h-0 border-b border-gray-900"
+                      onClick={() => {
+                        toggle(id)
+                      }}
                     >
-                      {h} Господа, консультация с широким активом говорит о
-                      возможностях поставленных обществом задач. Банальные, но
-                      неопровержимые выводы, а также элементы политического
-                      процесса указаны как претенденты на роль ключевых
-                      факторов. Как принято считать, реплицированные с
-                      зарубежных источников, современные исследования и по сей
-                      день остаются уделом либералов, которые жаждут быть в
-                      равной степени предоставлены сами себе.
-                    </p>
-                  </div>
-                ))}
+                      <p
+                        lang="ru"
+                        className={
+                          isOpen
+                            ? "absolute top-0 left-0 z-50 line-clamp-none overflow-visible bg-white max-w-[300px] p-4 shadow-lg break-words hyphens-auto"
+                            : "break-words line-clamp-2 overflow-hidden hyphens-auto"
+                        }
+                      >
+                        {h} Господа, консультация с широким активом говорит о
+                        возможностях поставленных обществом задач. Банальные, но
+                        неопровержимые выводы, а также элементы политического
+                        процесса указаны как претенденты на роль ключевых
+                        факторов. Как принято считать, реплицированные с
+                        зарубежных источников, современные исследования и по сей
+                        день остаются уделом либералов, которые жаждут быть в
+                        равной степени предоставлены сами себе.
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           ))}
