@@ -39,7 +39,7 @@ export default function Scheduler() {
                   >
                     <p
                       lang="ru"
-                      className="break-words line-clamp-2 hyphens-auto hover:absolute hover:top-0 hover:left-0 hover:z-50 hover:line-clamp-none hover:bg-white hover:max-w-[300px] hover:p-4 hover:shadow-lg"
+                      className="break-words line-clamp-2 overflow-hidden hyphens-auto hover:absolute hover:top-0 hover:left-0 hover:z-50 hover:line-clamp-none hover:overflow-visible hover:bg-white hover:max-w-[300px] hover:p-4 hover:shadow-lg"
                     >
                       {h} Господа, консультация с широким активом говорит о
                       возможностях поставленных обществом задач. Банальные, но
