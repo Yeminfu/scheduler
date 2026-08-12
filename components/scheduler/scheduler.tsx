@@ -6,7 +6,7 @@ export default function Scheduler() {
     <>
       <div>panel</div>
       <div className="w-full h-[80vh] overflow-auto">
-        <div className="w-[1780px] h-[963px] flex" style={{ border: "5px solid red" }}>
+        <div className="w-[11780px] h-[963px] flex" style={{ border: "5px solid red" }}>
           <div className="sticky left-0 z-20 flex-1 min-w-0 border border-gray-300 bg-white">        
             <div className="sticky top-0 z-30 h-6 px-1 text-xs border-b border-gray-300 bg-white">
               ч
