@@ -7,7 +7,7 @@ export default function Scheduler() {
       <div>panel</div>
       <div className="w-full h-[80vh] overflow-auto">
         <div className="w-[1780px] h-[963px] flex" style={{ border: "5px solid red" }}>
-          <div className="sticky left-0 z-20 flex-1 border border-gray-300 bg-white">        
+          <div className="sticky left-0 z-20 flex-1 min-w-0 border border-gray-300 bg-white">        
             <div className="sticky top-0 z-30 h-6 px-1 text-xs border-b border-gray-300 bg-white">
               ч
             </div>
@@ -21,7 +21,7 @@ export default function Scheduler() {
           </div>
 
           {month.map((_, m_i) => (
-            <div className="flex-1 border border-gray-300" key={m_i}>
+            <div className="flex-1 min-w-0 border border-gray-300" key={m_i}>
               <div className="sticky top-0 z-10 h-6 px-1 text-xs border-b border-gray-300 bg-white">
                 день {m_i + 1}
               </div>
