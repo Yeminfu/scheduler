@@ -27,7 +27,7 @@ export default function Scheduler() {
               </div>
               <div className="flex flex-col h-[calc(100%-24px)]">
                 {hours.map((_, h) => (
-                  <div key={h} className="fflex-1 border-b border-gray-300">
+                  <div key={h} className="flex-1 border-b border-gray-300">
                     <p className="hover:absolute hover:bg-white hover:max-w-[300px] hyphens-auto hover:p-4">
                       {h} Господа, консультация с широким активом говорит о возможностях поставленных обществом задач. Банальные, но неопровержимые выводы, а также элементы политического процесса указаны как претенденты на роль ключевых факторов. Как принято считать, реплицированные с зарубежных источников, современные исследования и по сей день остаются уделом либералов, которые жаждут быть в равной степени предоставлены сами себе.
                     </p>
