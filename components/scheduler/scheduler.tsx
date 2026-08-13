@@ -8,7 +8,8 @@ const month = Array.from({ length: 31 });
 export default function Scheduler() {
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  const toggle = (id: string) => setExpanded((prev) => (prev === id ? null : id));
+  const toggle = (id: string) =>
+    setExpanded((prev) => (prev === id ? null : id));
 
   return (
     <>
@@ -24,10 +25,7 @@ export default function Scheduler() {
             </div>
             <div className="flex flex-col h-[calc(100%-24px)]">
               {hours.map((_, h) => (
-                <div
-                  key={h}
-                  className="flex-1 border-b border-gray-900"
-                >
+                <div key={h} className="flex-1 border-b border-gray-900">
                   h{h}
                 </div>
               ))}
@@ -48,7 +46,7 @@ export default function Scheduler() {
                       key={h}
                       className="relative flex-1 min-h-0 border-b border-gray-900"
                       onClick={() => {
-                        toggle(id)
+                        toggle(id);
                       }}
                     >
                       <p
