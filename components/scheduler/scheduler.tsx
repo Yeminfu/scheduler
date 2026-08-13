@@ -5,6 +5,8 @@ import { useState } from "react";
 const hours = Array.from({ length: 24 });
 const month = Array.from({ length: 31 });
 
+const cards = mockCards();
+
 export default function Scheduler() {
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -13,7 +15,13 @@ export default function Scheduler() {
 
   return (
     <>
-      <div>panel</div>
+      <div
+        onClick={() => {
+          console.log(cards);
+        }}
+      >
+        panel
+      </div>
       <div className="w-full overflow-auto">
         <div
           className="w-[11780px] h-[963px] flex"
@@ -44,7 +52,7 @@ export default function Scheduler() {
                   return (
                     <div
                       key={h}
-                      className="relative flex-1 min-h-0 border-b border-gray-900"
+                      className={`relative flex-1 min-h-0 border-b border-gray-900 ${expanded ? "" : "overflow-hidden"}`}
                       onClick={() => {
                         toggle(id);
                       }}
@@ -53,18 +61,19 @@ export default function Scheduler() {
                         lang="ru"
                         className={
                           isOpen
-                            ? "absolute top-0 left-0 z-50 line-clamp-none overflow-visible bg-white max-w-[300px] p-4 shadow-lg break-words hyphens-auto"
+                            ? "absolute top-0 left-0 z-50 line-clamp-none overflow-visible bg-white max-w-[100%] p-4 shadow-lg break-words hyphens-auto"
                             : "break-words line-clamp-2 overflow-hidden hyphens-auto"
                         }
                       >
-                        {h} Господа, консультация с широким активом говорит о
+                        {h}
+                        {/* Господа, консультация с широким активом говорит о
                         возможностях поставленных обществом задач. Банальные, но
                         неопровержимые выводы, а также элементы политического
                         процесса указаны как претенденты на роль ключевых
                         факторов. Как принято считать, реплицированные с
                         зарубежных источников, современные исследования и по сей
                         день остаются уделом либералов, которые жаждут быть в
-                        равной степени предоставлены сами себе.
+                        равной степени предоставлены сами себе. */}
                       </p>
                     </div>
                   );
@@ -76,4 +85,14 @@ export default function Scheduler() {
       </div>
     </>
   );
+}
+
+function mockCards() {
+  const card = {
+    tateTimeFrom: "12.08.2026 10:00:00",
+    tateTimeTo: "12.08.2026 10:00:00",
+    title: "Направление ",
+    description: "",
+  };
+  return Array.from({ length: 10 }).fill(card);
 }
