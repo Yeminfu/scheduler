@@ -1,11 +1,20 @@
 "use client";
 
+import dayjs from "dayjs";
 import { useState } from "react";
 
 const hours = Array.from({ length: 24 });
 const month = Array.from({ length: 31 });
 
 const cards = mockCards();
+
+const currentMonthIndex = 7;
+const currentYear = 2026;
+
+const dates = Array.from(
+  { length: dayjs(`${currentYear}-${currentMonthIndex + 1}`).daysInMonth() },
+  (_, i) => dayjs(`${currentYear}-${currentMonthIndex + 1}-${i + 1}`),
+);
 
 export default function Scheduler() {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -17,7 +26,7 @@ export default function Scheduler() {
     <>
       <div
         onClick={() => {
-          console.log(cards);
+          console.log({ cards, dates});
         }}
       >
         panel
